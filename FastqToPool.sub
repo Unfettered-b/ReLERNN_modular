@@ -1,0 +1,19 @@
+InitialDir         = /kingdoms/gev/workspace9/nbaskara/ReLERNN_pipeline/
+executable         = /kingdoms/gev/workspace9/nbaskara/ReLERNN_pipeline/fastq_to_pool.sh
+
+output             = out/fastq_to_pool_$(Cluster).stdout
+error              = out/fastq_to_pool_$(Cluster).stderr
+log                = out/fastq_to_pool_$(Cluster).log  
+
+request_cpus       = 16
+request_memory     = 20G
+
+requirements       = (TARGET.has_avx2 && TARGET.has_sse4_2)
+
+accounting_group   = LongJob.Weekly
+
+concurrency_limits = nbaskara_limit:320
+
+getenv             = true
+
+queue

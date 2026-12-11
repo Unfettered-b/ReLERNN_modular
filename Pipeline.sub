@@ -1,0 +1,20 @@
+InitialDir         = /kingdoms/gev/workspace9/nbaskara/ReLERNN/
+executable         = /kingdoms/gev/workspace9/nbaskara/ReLERNN/pipeline.sh
+
+output             = out/ReLERNN_$(Cluster).stdout
+error              = out/ReLERNN_$(Cluster).stderr
+log                = out/ReLERNN_$(Cluster).log  
+
+request_cpus       = 20
+request_gpus       = 1
+request_memory     = 35G
+#NOTE: The memory requirement for the current run in workspace7, with all recommended values, is using more memory than I thought, so the request_memory parameter will need to be updated)
+
+requirements       = (TARGET.Machine == "gpuclust02.bioclust.biologie.ens.fr")
+#any GPU other than gpuclust01 should work
+
+accounting_group   = LongJob.Unlimited
+
+concurrency_limits = nbaskara_limit:400,gpus_gev:$(request_gpus)
+
+queue
