@@ -1,0 +1,20 @@
+InitialDir         = /users/mag/bio25/baliga/projects/
+executable         = /users/mag/bio25/baliga/projects/ReLERNN_modular/ReLERNN/example_pipeline_pool.sh
+
+output             = out2/ReLERNN_$(Cluster).stdout
+error              = out2/ReLERNN_$(Cluster).stderr
+log                = out2/ReLERNN_$(Cluster).log  
+
+request_cpus       = 20
+request_gpus       = 1
+request_memory     = 35G
+#NOTE: The memory requirement for the current run in workspace7, with all recommended values, is using more memory than I thought, so the request_memory parameter will need to be updated)
+
+requirements       = (TARGET.Machine == "gpuclust02.bioclust.biologie.ens.fr")
+#any GPU other than gpuclust01 should work
+
+accounting_group   = LongJob.Unlimited
+
+concurrency_limits = baliga_limit:400,gpus_gev:$(request_gpus)
+
+queue

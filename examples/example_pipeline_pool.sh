@@ -1,3 +1,5 @@
+#!/bin/bash
+
 SIMULATE="ReLERNN_SIMULATE_POOL"
 TRAIN="ReLERNN_TRAIN_POOL"
 PREDICT="ReLERNN_PREDICT_POOL"
@@ -5,10 +7,10 @@ BSCORRECT="ReLERNN_BSCORRECT"
 SEED="42"
 MU="1e-8"
 URTR="1"
-DIR="./example_output_pool/"
-POOL="./example.pool"
-GENOME="./genome.bed"
-MASK="./accessibility_mask.bed"
+DIR="./users/mag/bio25/baliga/projects/ReLERNN_modular/examples/"
+POOL="./users/mag/bio25/baliga/projects/ReLERNN_modular/examples/example.pool"
+GENOME="./users/mag/bio25/baliga/projects/ReLERNN_modular/examples/genome.bed"
+MASK="./users/mag/bio25/baliga/projects/ReLERNN_modular/examples/accessibility_mask.bed"
 
 # Simulate data
 ${SIMULATE} \

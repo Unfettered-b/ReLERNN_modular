@@ -6,3 +6,12 @@ okay so here are the few things that we need to start with:
 - figure out slim and work on integrating it
 
 only after this will we be able to work on the other things with the training.
+
+
+17/12/26
+
+Jakob - create pool files from BAM files that we got access to and run the statistics on the pool file from the first half of the simulate file (ReLERRN Simulate Pool)
+
+Dara - look into Slim and try to incorporate it
+
+Ani -  run example pipeline in bioclust
