@@ -111,3 +111,11 @@ CLAUDE.md
 baseline_results/
 experiments/
 examples/example_output/
+
+
+#saved models
+u.bak/
+
+
+# simulations output
+examples/example_output_pool/

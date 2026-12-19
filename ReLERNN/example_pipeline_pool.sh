@@ -1,19 +1,20 @@
 #!/bin/bash
-
-SIMULATE="ReLERNN_SIMULATE_POOL"
-TRAIN="ReLERNN_TRAIN_POOL"
-PREDICT="ReLERNN_PREDICT_POOL"
-BSCORRECT="ReLERNN_BSCORRECT"
+SCRIPT_DIR="/users/mag/bio25/baliga/projects/ReLERNN_modular/ReLERNN"
+SIMULATE="${SCRIPT_DIR}/ReLERNN_SIMULATE_POOL"
+TRAIN="${SCRIPT_DIR}/ReLERNN_TRAIN_POOL"
+PREDICT="${SCRIPT_DIR}/ReLERNN_PREDICT_POOL"
+BSCORRECT="${SCRIPT_DIR}/ReLERNN_BSCORRECT"
 SEED="42"
 MU="1e-8"
 URTR="1"
-DIR="./example_output_pool/"
-POOL="./example.pool"
-GENOME="./genome.bed"
-MASK="./accessibility_mask.bed"
+EXAMPLE_DIR="/users/mag/bio25/baliga/projects/ReLERNN_modular/examples"
+DIR="${EXAMPLE_DIR}/example_output_pool/"
+POOL="${EXAMPLE_DIR}/example.pool"
+GENOME="${EXAMPLE_DIR}/genome.bed"
+MASK="${EXAMPLE_DIR}/accessibility_mask.bed"
 
 # Simulate data
-${SIMULATE} \
+pixi run ${SIMULATE} \
     --pool ${POOL} \
     --sampleDepth 20 \
     --genome ${GENOME} \
@@ -27,19 +28,19 @@ ${SIMULATE} \
     --seed ${SEED}
 
 # Train network
-${TRAIN} \
+pixi run ${TRAIN} \
     --projectDir ${DIR} \
     --readDepth 20 \
     --maf 0.05 \
     --seed ${SEED}
 
 # Predict
-${PREDICT} \
+pixi run ${PREDICT} \
     --pool ${POOL} \
     --projectDir ${DIR} \
     --seed ${SEED}
 
 # Parametric Bootstrapping
-${BSCORRECT} \
+pixi run ${BSCORRECT} \
     --projectDir ${DIR} \
     --seed ${SEED}
